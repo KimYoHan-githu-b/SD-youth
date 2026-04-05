@@ -1,0 +1,29 @@
+<form id="attendanceForm">
+  <input type="text" id="name" placeholder="이름" required>
+  <select id="status">
+    <option value="출석">출석</option>
+    <option value="지각">지각</option>
+  </select>
+  <textarea id="prayer" placeholder="기도제목"></textarea>
+  <button type="submit">출석 체크하기</button>
+</form>
+
+<script>
+  const GAS_URL = "여기에_아까_복사한_GAS_URL_붙여넣기";
+  
+  document.getElementById('attendanceForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const data = {
+      name: document.getElementById('name').value,
+      date: new Date().toLocaleDateString(),
+      status: document.getElementById('status').value,
+      prayer: document.getElementById('prayer').value
+    };
+    
+    await fetch(GAS_URL, {
+      method: "POST",
+      body: JSON.stringify(data)
+    });
+    alert("출석 체크 완료!");
+  };
+</script>
